@@ -27,24 +27,14 @@ module.exports = [
 				"Antigos primeiro",
 			"Show adult/hidden":
 				"Mostrar adulto/ocult.",
-			"Method to use to display posts.":
-				"Método para usar para mostrar postagens.",
-			"Use embeded iframes from Bluesky. Slow.":
-				"Usar iframes incorporados do Bluesky. Lento.",
-			"Embed":
-				"Incorp.",
-			"Use my custom renderer. Faster, but may not accurately display some posts.":
-				"Usar meu renderizador customizado. Mais rápido, mas pode não mostrar alguns postagens corretamente.",
-			"Custom":
-				"Custom.",
 			"Show likes":
 				"Mostrar curtidas",
 			"Usage:":
 				"Uso:",
-			"In the main text box, input the profile you want. It can be a handle, a bsky.app profile URL or a DID. \"https://\" isn't needed. Select \"Oldest first\" if you want to see likes in reverse order. Select \"Show adult/hidden\" if you want labeled content to be shown by default (only in the custom method). Use the dropdown to select the method to display posts. \"Embed\" loads iframes from Bluesky that contain the posts, which can be very slow. \"Custom\" may not show all posts correctly, but it is faster, can show more information and can play videos directly on the page. Finally, click \"Show likes\" to apply all settings and load them up.":
-				"Na caixa de texto principal, insira o perfil que você quer. Pode ser um usuário, uma URL bsky.app de perfil, ou um DID. \"https://\" não é necessário. Selecione \"Antigos primeiro\" se você quer ver as curtidas em ordem reversa. Selecione \"Mostrar adulto/ocult.\" se você quer que conteúdo rotulado seja mostrado por padrão (apenas no método customizado). Use o menu suspenso para selecionar o método para mostrar postagens. \"Incorp.\" carrega iframes do Bluesky que contém as postagens, o que pode ser muito devagar. \"Custom.\" pode não mostrar todas as postagens corretamente, mas é mais rápido, pode mostrar mais informações e pode reproduzir vídeos diretamente na página. Finalmente, clique \"Mostrar curtidas\" para aplicar todas as configurações e carregá-las.",
-			"You can use query parameters to link directly to some profile's likes with some options: <code>profile</code> is the profile, <code>method</code> can be set to <code>embed</code> or <code>custom</code>, <code>showhidden</code> and <code>reverse</code> can be <code>true</code>. Example: <code>https://luizzeroxis.github.io/bluesky-likes?profile=luizzeroxis.bsky.social&method=custom&showhidden=true&reverse=true</code>":
-				"Você pode usar parâmetros de consulta para vincular diretamente às curtidas de algum perfil com algumas opções: <code>profile</code> (perfil) é o perfil, <code>method</code> (método) pode ser definido como <code>embed</code> (incorporado) ou <code>custom</code> (customizado), <code>showhidden</code> e <code>reverse</code> podem ser <code>true</code>. Exemplo: <code>https://luizzeroxis.github.io/bluesky-likes?profile=luizzeroxis.bsky.social&method=custom&showhidden=true&reverse=true</code>",
+			[`In the main text box, input the profile you want. It can be a handle, a bsky.app profile URL or a DID. "https://" isn't needed. Select "Oldest first" if you want to see likes in reverse order. Select "Show adult/hidden" if you want labeled content to be shown by default. Finally, click "Show likes" to apply all settings and load them up.`]:
+				`Na caixa de texto principal, insira o perfil que você quer. Pode ser um usuário, uma URL bsky.app de perfil, ou um DID. \"https://\" não é necessário. Selecione \"Antigos primeiro\" se você quer ver as curtidas em ordem reversa. Selecione \"Mostrar adulto/ocult.\" se você quer que conteúdo rotulado seja mostrado por padrão. Finalmente, clique \"Mostrar curtidas\" para aplicar todas as configurações e carregá-las.`,
+			[`You can use query parameters to link directly to some profile's likes with some options: <code>profile</code> is the profile, <code>showhidden</code> and <code>reverse</code> can be <code>true</code>. Example: <code>https://luizzeroxis.github.io/bluesky-likes?profile=luizzeroxis.bsky.social&showhidden=true&reverse=true</code>`]:
+				"Você pode usar parâmetros de consulta para vincular diretamente às curtidas de algum perfil com algumas opções: <code>profile</code> (perfil) é o perfil, <code>showhidden</code> e <code>reverse</code> podem ser <code>true</code>. Exemplo: <code>https://luizzeroxis.github.io/bluesky-likes?profile=luizzeroxis.bsky.social&showhidden=true&reverse=true</code>",
 			"About:":
 				"Sobre:",
 			"This website exists because for some reason the Bluesky official website doesn't show likes from other profiles, only your own, even though this is information that can be gathered using the API. There didn't seem to exist any website that used the API to show you that in a user interface, so I made it myself. I wonder what will happen to this website if they decide to add a likes tab on Bluesky?":
@@ -99,10 +89,6 @@ module.exports = [
 				"Postagem não encontrada, ela pode ter sido deletada.",
 			"Unsupported collection type":
 				"Tipo de 'collection' não suportado",
-			"Reload embed":
-				"Recarregar incorporação",
-			"Open on bsky.app":
-				"Abrir em bsky.app",
 			"Verified":
 				"Verificado",
 			"replies":
@@ -131,8 +117,6 @@ module.exports = [
 				"Desanexado",
 			"Unsupported record view type":
 				"Tipo de 'record view' não suportado",
-			"Loading ~1 embed...":
-				"Carregando incorporação de ~1...",
 			"Request failed":
 				"Requisição falhou",
 			"Unknown time":
@@ -161,24 +145,14 @@ module.exports = [
 				"Antiguos primeiro",
 			"Show adult/hidden":
 				"Mostrar contenido adulto/oculto",
-			"Method to use to display posts.":
-				"Método a usar para mostrar posteos.",
-			"Use embeded iframes from Bluesky. Slow.":
-				"Usar iframes incorporados de Bluesky. Lento.",
-			"Embed":
-				"Incorp.",
-			"Use my custom renderer. Faster, but may not accurately display some posts.":
-				"Usar renderizador customizado. Más veloz, pero puede que no muestre correctamente algunos posts.",
-			"Custom":
-				"Custom.",
 			"Show likes":
 				"Mostrar me gustas",
 			"Usage:":
 				"Uso:",
-			"In the main text box, input the profile you want. It can be a handle, a bsky.app profile URL or a DID. \"https://\" isn't needed. Select \"Oldest first\" if you want to see likes in reverse order. Select \"Show adult/hidden\" if you want labeled content to be shown by default (only in the custom method). Use the dropdown to select the method to display posts. \"Embed\" loads iframes from Bluesky that contain the posts, which can be very slow. \"Custom\" may not show all posts correctly, but it is faster, can show more information and can play videos directly on the page. Finally, click \"Show likes\" to apply all settings and load them up.":
-				"En la caja de texto, escribe el perfil que quieras. Puede ser un handle, un perfil bsky.app URL o un DID' \"https://\" no es necesario. Seleccione \"Antiguos primeiro\" si quieres ver los me gusta en orden al revez. Seleccione \"Mostrar adulto/ocult.\" si quieres que el contenido etiquetado aparezca por predeterminado (sólamente en el método customizado). Use el menú desplegable para seleccionar el método para mostrar posteos. \"Incorp.\" carga los iframes de Bluesky que contienen los posteos, lo que puede ser muy lento. \"Custom.\" puede que no muestre todos los posteos correctamente, pero es más rápido, puede mostrar más información y reprudcir videos diréctamente en la página. Finalmente, haga click en \"Mostrar me gustas\" para aplicar todas las configuraciones y aplicarlas.",
-			"You can use query parameters to link directly to some profile's likes with some options: <code>profile</code> is the profile, <code>method</code> can be set to <code>embed</code> or <code>custom</code>, <code>showhidden</code> and <code>reverse</code> can be <code>true</code>. Example: <code>https://luizzeroxis.github.io/bluesky-likes?profile=luizzeroxis.bsky.social&method=custom&showhidden=true&reverse=true</code>":
-				"Puedes utilizar parámetros de consulta para conectar directamente con los me gusta de algunos perfiles con algunas opciones: <code>profile</code> (perfil) es el perfil, <code>method</code> (método) puede ser definido como <code>embed</code> (incorporado) o <code>custom</code> (customizado), <code>showhidden</code> y <code>reverse</code> puede ser <code>true</code>. Ejemplo: <code>https://luizzeroxis.github.io/bluesky-likes?profile=luizzeroxis.bsky.social&method=custom&showhidden=true&reverse=true</code>",
+			[`In the main text box, input the profile you want. It can be a handle, a bsky.app profile URL or a DID. "https://" isn't needed. Select "Oldest first" if you want to see likes in reverse order. Select "Show adult/hidden" if you want labeled content to be shown by default. Finally, click "Show likes" to apply all settings and load them up.`]:
+				"En la caja de texto, escribe el perfil que quieras. Puede ser un handle, un perfil bsky.app URL o un DID' \"https://\" no es necesario. Seleccione \"Antiguos primeiro\" si quieres ver los me gusta en orden al revez. Seleccione \"Mostrar adulto/ocult.\" si quieres que el contenido etiquetado aparezca por predeterminado. Finalmente, haga click en \"Mostrar me gustas\" para aplicar todas las configuraciones y aplicarlas.",
+			[`You can use query parameters to link directly to some profile's likes with some options: <code>profile</code> is the profile, <code>showhidden</code> and <code>reverse</code> can be <code>true</code>. Example: <code>https://luizzeroxis.github.io/bluesky-likes?profile=luizzeroxis.bsky.social&showhidden=true&reverse=true</code>`]:
+				"Puedes utilizar parámetros de consulta para conectar directamente con los me gusta de algunos perfiles con algunas opciones: <code>profile</code> (perfil) es el perfil, <code>showhidden</code> y <code>reverse</code> puede ser <code>true</code>. Ejemplo: <code>https://luizzeroxis.github.io/bluesky-likes?profile=luizzeroxis.bsky.social&showhidden=true&reverse=true</code>",
 			"About:":
 				"Acerca de:",
 			"This website exists because for some reason the Bluesky official website doesn't show likes from other profiles, only your own, even though this is information that can be gathered using the API. There didn't seem to exist any website that used the API to show you that in a user interface, so I made it myself. I wonder what will happen to this website if they decide to add a likes tab on Bluesky?":
@@ -233,10 +207,6 @@ module.exports = [
 				"Post no encontrado, puede que haya sido borrado.",
 			"Unsupported collection type":
 				"Tipo de 'collection' no compatible",
-			"Reload embed":
-				"Recargar incorporación",
-			"Open on bsky.app":
-				"Abrir en bsky.app",
 			"Verified":
 				"Verificado",
 			"replies":
@@ -265,8 +235,6 @@ module.exports = [
 				"Separado",
 			"Unsupported record view type":
 				"Tipo de 'record view' no compatible",
-			"Loading ~1 embed...":
-				"Cargando incorporación de ~1...",
 			"Request failed":
 				"Solicitud fallida",
 			"Unknown time":

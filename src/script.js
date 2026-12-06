@@ -13,8 +13,6 @@ let currentLoadMoreLikesElem = null;
 let settings = {
 	reverse: false,
 	showHidden: false,
-	useEmbeds: false,
-	useCustom: true,
 	infiniteScroll: true,
 };
 
@@ -67,10 +65,6 @@ const main = () => {
 		updateSettings();
 	});
 
-	$('.display-method').addEventListener('change', () => {
-		updateSettings();
-	});
-
 	$('.profile-form').onsubmit = e => {
 		e.preventDefault();
 
@@ -97,8 +91,6 @@ const main = () => {
 		settings.infiniteScroll = setSearchBool('infinitescroll', settings.infiniteScroll);
 		settings.reverse = setSearchBool('reverse', settings.reverse);
 		settings.showHidden = setSearchBool('showhidden', settings.showHidden);
-		settings.useEmbeds = setSearchBool('method', settings.useEmbeds, 'embed', 'custom');
-		settings.useCustom = setSearchBool('method', settings.useCustom, 'custom', 'embed');
 
 		if (searchParams.has('profile')) {
 			profile = searchParams.get('profile');
@@ -147,17 +139,6 @@ const updateSettings = () => {
 	settings.reverse = $('.reverse').checked;
 	settings.showHidden = $('.show-hidden').checked;
 
-	let displayMethod = $('.display-method').value;
-	if (displayMethod == 'embed') {
-		settings.useEmbeds = true;
-		settings.useCustom = false;
-	} else if (displayMethod == 'custom') {
-		settings.useEmbeds = false;
-		settings.useCustom = true;
-	}
-
-	updateDisplayMethodSelect();
-
 	saveSettings();
 };
 
@@ -165,23 +146,11 @@ const applySettings = () => {
 	$('.infinite-scroll').checked = settings.infiniteScroll;
 	$('.reverse').checked = settings.reverse;
 	$('.show-hidden').checked = settings.showHidden;
-	$('.display-method').value = settings.useEmbeds ? 'embed' : settings.useCustom ? 'custom' : null;
-
-	updateDisplayMethodSelect();
 };
 
 const saveSettings = () => {
 	// Save settings
 	localStorage.setItem("settings", JSON.stringify(settings));
-};
-
-const updateDisplayMethodSelect = () => {
-	// Show hidden does nothing on embed method
-	if ($('.display-method').value == 'embed') {
-		$('.show-hidden-label').style.setProperty('display', 'none');
-	} else {
-		$('.show-hidden-label').style.removeProperty('display');
-	}
 };
 
 const parseProfile = (input) => {
@@ -334,60 +303,43 @@ const appendLikes = async (cursor) => {
 	let pageElem = $('.pages').appendChild(html("div", { class: "page" }));
 
 	let posts = [];
-	if (settings.useCustom) {
-		// likeRecord.value => app.bsky.feed.like
-		let postUris = likes.records
-			.map(likeRecord => likeRecord.value.subject.uri)
-			.filter(uri => parseUri(uri).collection == "app.bsky.feed.post");
+	
+	// likeRecord.value => app.bsky.feed.like
+	let postUris = likes.records
+		.map(likeRecord => likeRecord.value.subject.uri)
+		.filter(uri => parseUri(uri).collection == "app.bsky.feed.post");
 
-		console.log(postUris);
+	console.log(postUris);
 
-		// app.bsky.feed.getPosts
-		// posts.posts[] => app.bsky.feed.defs#postView
-		if (postUris.length > 0) {
-			posts = await apiRequest("https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts", {
-				uris: postUris,
-			});
-		}
-
-		console.log(posts);
+	// app.bsky.feed.getPosts
+	// posts.posts[] => app.bsky.feed.defs#postView
+	if (postUris.length > 0) {
+		posts = await apiRequest("https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts", {
+			uris: postUris,
+		});
 	}
+
+	console.log(posts);
 
 	for (let likeRecord of likes.records) {
 		let likeElem = pageElem.appendChild(html('div', { class: "like" }));
 
-		let likeLine1 = likeElem.appendChild(html('div', { class: 'like-line-1' }, [
+		likeElem.appendChild(html('div', { class: 'like-line-1' }, [
 			html('div', { class: 'liked-at' }, t(`Liked on`) + ` ${toUserDate(likeRecord.value.createdAt)}:`),
 		]));
 
-		if (settings.useCustom) {
-			let post = posts.posts.find(post => post.uri == likeRecord.value.subject.uri);
-			let collection = parseUri(likeRecord.value.subject.uri).collection;
+		let post = posts.posts.find(post => post.uri == likeRecord.value.subject.uri);
+		let collection = parseUri(likeRecord.value.subject.uri).collection;
 
-			if (collection == "app.bsky.feed.post") {
-				if (post) {
-					likeElem.append(makePostView(post));
-				} else {
-					likeElem.append(html('div', { class: 'post' },
-						html('a', { href: toPostUri(likeRecord.value.subject.uri) }, t(`Post not found, it may have been deleted.`))));
-				}
+		if (collection == "app.bsky.feed.post") {
+			if (post) {
+				likeElem.append(makePostView(post));
 			} else {
-				likeElem.append(html('div', { class: 'post' }, t(`Unsupported collection type`) + ` ${likeRecord.value.subject.uri}`));
+				likeElem.append(html('div', { class: 'post' },
+					html('a', { href: toPostUri(likeRecord.value.subject.uri) }, t(`Post not found, it may have been deleted.`))));
 			}
-		}
-		if (settings.useEmbeds) {
-			let uri = parseUri(likeRecord.value.subject.uri);
-			let embed = likeElem.appendChild(makeEmbed(likeRecord.value.subject));
-
-			let reloadEmbedButton = html('button', { title: t(`Reload embed`) }, '🔄︎');
-			reloadEmbedButton.addEventListener('click', () => {
-				embed.replaceChildren(makeEmbed(likeRecord.value.subject));
-			});
-
-			likeLine1.append(
-				html('a', { href: toPostUri(likeRecord.value.subject.uri) }, t(`Open on bsky.app`)),
-				reloadEmbedButton
-			);
+		} else {
+			likeElem.append(html('div', { class: 'post' }, t(`Unsupported collection type`) + ` ${likeRecord.value.subject.uri}`));
 		}
 	}
 
@@ -632,21 +584,6 @@ const makeLabels = (post) => {
 
 const getToHideLabels = (labels) => {
 	return labels.filter(label => Object.keys(knownLabels).includes(label.name));
-};
-
-const makeEmbed = (post) => {
-	return html('div', {class: 'post-embed'}, [
-		html('blockquote', {
-			'data-bluesky-uri': post.uri,
-			'data-bluesky-cid': post.cid,
-			'data-bluesky-embed-color-mode': 'system',
-		}, t(`Loading ~1 embed...`, `${post.uri}`)),
-		html('script', {
-			src: "https://embed.bsky.app/static/embed.js",
-			charset: "utf-8",
-			async: "async",
-		})
-	]);
 };
 
 // Bluesky utils

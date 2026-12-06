@@ -38,11 +38,7 @@
 				<input class="profile" type="text" placeholder="https://bsky.app/profile/<%= t(`handle`) %>.bsky.social" enterkeyhint="go" />
 				<label><input class="infinite-scroll" type="checkbox" /><%= t(`Infinite scroll`) %></label>
 				<label><input class="reverse" type="checkbox" /><%= t(`Oldest first`) %></label>
-				<label class="show-hidden-label" style="display: none"><input class="show-hidden" type="checkbox" /><%= t(`Show adult/hidden`) %></label>
-				<select class="display-method" title="<%= t(`Method to use to display posts.`) %>">
-					<option value="embed" title="<%= t(`Use embeded iframes from Bluesky. Slow.`) %>"><%= t(`Embed`) %></option>
-					<option value="custom" title="<%= t(`Use my custom renderer. Faster, but may not accurately display some posts.`) %>"><%= t(`Custom`) %></option>
-				</select>
+				<label><input class="show-hidden" type="checkbox" /><%= t(`Show adult/hidden`) %></label>
 				<div>
 					<input class="show-likes" type="submit" value="<%= t(`Show likes`) %>" />
 				</div>
@@ -64,9 +60,9 @@
 
 				<h4><%= t(`Usage:`) %></h4>
 
-				<p><%= t(`In the main text box, input the profile you want. It can be a handle, a bsky.app profile URL or a DID. "https://" isn't needed. Select "Oldest first" if you want to see likes in reverse order. Select "Show adult/hidden" if you want labeled content to be shown by default (only in the custom method). Use the dropdown to select the method to display posts. "Embed" loads iframes from Bluesky that contain the posts, which can be very slow. "Custom" may not show all posts correctly, but it is faster, can show more information and can play videos directly on the page. Finally, click "Show likes" to apply all settings and load them up.`) %></p>
+				<p><%= t(`In the main text box, input the profile you want. It can be a handle, a bsky.app profile URL or a DID. "https://" isn't needed. Select "Oldest first" if you want to see likes in reverse order. Select "Show adult/hidden" if you want labeled content to be shown by default. Finally, click "Show likes" to apply all settings and load them up.`) %></p>
 
-				<p><%= t(`You can use query parameters to link directly to some profile's likes with some options: <code>profile</code> is the profile, <code>method</code> can be set to <code>embed</code> or <code>custom</code>, <code>showhidden</code> and <code>reverse</code> can be <code>true</code>. Example: <code>https://luizzeroxis.github.io/bluesky-likes?profile=luizzeroxis.bsky.social&method=custom&showhidden=true&reverse=true</code>`) %></p>
+				<p><%= t(`You can use query parameters to link directly to some profile's likes with some options: <code>profile</code> is the profile, <code>showhidden</code> and <code>reverse</code> can be <code>true</code>. Example: <code>https://luizzeroxis.github.io/bluesky-likes?profile=luizzeroxis.bsky.social&showhidden=true&reverse=true</code>`) %></p>
 
 				<h4><%= t(`About:`) %></h4>
 
